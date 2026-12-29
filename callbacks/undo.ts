@@ -1,7 +1,13 @@
 import { Context } from "grammy";
 import { trackEvent } from "../helpers/analytics";
 import { forgetExpanded, isRecentlyExpanded } from "../helpers/cache";
-import { INSTAGRAM_DOMAINS, TIKTOK_DOMAINS, TWITTER_DOMAINS, FACEBOOK_DOMAINS } from "../helpers/platforms";
+import {
+  INSTAGRAM_DOMAINS,
+  TIKTOK_DOMAINS,
+  TWITTER_DOMAINS,
+  FACEBOOK_DOMAINS,
+  longestFirst,
+} from "../helpers/platforms";
 import { logger } from "../helpers/logger";
 import { formattingEntities } from "../helpers/templates";
 
@@ -47,7 +53,7 @@ export async function handleUndo(ctx: Context) {
         const escapeDomain = (domain: string) => domain.replace(/\./g, "\\.");
 
         const TWITTER_UNDO_DOMAINS = [...TWITTER_DOMAINS, "fxtwitter.com", "vxtwitter.com"];
-        const INSTAGRAM_UNDO_DOMAINS = [...INSTAGRAM_DOMAINS];
+        const INSTAGRAM_UNDO_DOMAINS = longestFirst(INSTAGRAM_DOMAINS);
         const TIKTOK_UNDO_DOMAINS = [...TIKTOK_DOMAINS];
         const FACEBOOK_UNDO_DOMAINS = [...FACEBOOK_DOMAINS];
 

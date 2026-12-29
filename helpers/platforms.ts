@@ -1,5 +1,6 @@
 export const INSTAGRAM_DOMAINS = [
   "adobe.lol",
+  "ig.adobe.lol",
   "ins.so",
   "zzinstagram.com",
   "vxinstagram.com",
@@ -8,6 +9,15 @@ export const INSTAGRAM_DOMAINS = [
 export const TIKTOK_DOMAINS = ["tnktok.com", "tfxktok.com", "kktiktok.com", "tiktxk.com", "tiktokez.com"];
 export const TWITTER_DOMAINS = ["fxtwitter.com", "vxtwitter.com", "fixupx.com", "fixvx.com", "twitterez.com"];
 export const FACEBOOK_DOMAINS = ["facebed.com"];
+
+/**
+ * A domain list ordered for matching by substring.
+ *
+ * One service can be a subdomain of another (ig.adobe.lol and adobe.lol), and
+ * the shorter name is then also found inside the longer one. Checking the
+ * longest names first makes each link match the service it actually uses.
+ */
+export const longestFirst = (domains: string[]) => [...domains].sort((a, b) => b.length - a.length);
 
 /**
  * Rewrites instagram.com links to an embed service domain.
