@@ -6,6 +6,7 @@ import {
   TIKTOK_DOMAINS,
   TWITTER_DOMAINS,
   FACEBOOK_DOMAINS,
+  longestFirst,
   rewriteInstagramDomain,
 } from "../helpers/platforms";
 import { logger } from "../helpers/logger";
@@ -39,7 +40,7 @@ export async function handleSwitchService(ctx: Context) {
         if (domainList.length === 0) return;
 
         const escapeDomain = (domain: string) => domain.replace(/\./g, "\\.");
-        const currentDomain = domainList.find((d) => messageText.includes(d));
+        const currentDomain = longestFirst(domainList).find((d) => messageText.includes(d));
         const baseDomainMatch =
           platform === "twitter"
             ? ["twitter.com", "x.com", "fxtwitter.com", "vxtwitter.com"].find((d) => messageText.includes(d))

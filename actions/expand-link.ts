@@ -15,6 +15,7 @@ import {
   INSTAGRAM_DOMAINS,
   TIKTOK_DOMAINS,
   TWITTER_DOMAINS,
+  longestFirst,
   rewriteInstagramDomain,
 } from "../helpers/platforms";
 import { trackEvent } from "../helpers/analytics";
@@ -160,7 +161,7 @@ export async function expandLink(
       platform = "instagram";
       // Keep original Instagram link for button, but modify for message
       originalLink = link;
-      for (const domain of INSTAGRAM_DOMAINS) {
+      for (const domain of longestFirst(INSTAGRAM_DOMAINS)) {
         originalLink = originalLink.replace(domain, "instagram.com");
       }
     } else if (isTikTok(link)) platform = "tiktok";
