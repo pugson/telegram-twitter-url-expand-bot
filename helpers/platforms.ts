@@ -3,7 +3,6 @@ export const INSTAGRAM_DOMAINS = [
   "ig.adobe.lol",
   "ins.so",
   "zzinstagram.com",
-  "vxinstagram.com",
   "eeinstagram.com",
 ];
 export const TIKTOK_DOMAINS = ["tnktok.com", "tfxktok.com", "kktiktok.com", "tiktxk.com", "tiktokez.com"];
